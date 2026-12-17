@@ -12,15 +12,17 @@ pipeline {
 
         stage('Instalacion de dependencias') {
             steps {
-                echo 'Instalando dependencias...'
-                sh 'python3 -m pip install -r requirements.txt'
+                echo 'Creando entorno virtual e instalando dependencias...'
+                sh 'python3 -m venv .venv-ci'
+                sh '.venv-ci/bin/python -m pip install --upgrade pip'
+                sh '.venv-ci/bin/python -m pip install -r requirements.txt'
             }
         }
 
         stage('Ejecucion de pruebas') {
             steps {
                 echo 'Ejecutando pruebas automatizadas...'
-                sh 'python3 -m pytest -v'
+                sh '.venv-ci/bin/python -m pytest -v'
             }
         }
 
